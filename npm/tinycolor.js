@@ -362,7 +362,7 @@
   // --------------------
 
   // `rgbToHsl`, `rgbToHsv`, `hslToRgb`, `hsvToRgb` modified from:
-  // <http://mjijackson.com/2008/02/rgb-to-hsl-and-rgb-to-hsv-color-model-conversion-algorithms-in-javascript>
+  // <https://gist.github.com/mjackson/5311256>
 
   // `rgbToRgb`
   // Handle bounds / percentage checking to conform to CSS color spec
