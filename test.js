@@ -2102,6 +2102,21 @@ Deno.test("analogous", function () {
   );
 });
 
+Deno.test("color combinations preserve the input alpha", function () {
+  var color = tinycolor("rgba(255, 0, 0, 0.4)");
+  var palettes = [
+    color.triad(),
+    color.tetrad(),
+    color.splitcomplement(),
+    color.monochromatic(),
+  ];
+  palettes.forEach(function (palette) {
+    palette.forEach(function (entry) {
+      assertEquals(entry.getAlpha(), 0.4);
+    });
+  });
+});
+
 Deno.test("monochromatic", function () {
   var combination = tinycolor("red").monochromatic();
   assertEquals(

@@ -725,7 +725,9 @@ function polyad(color, number) {
   var result = [tinycolor(color)];
   var step = 360 / number;
   for (var i = 1; i < number; i++) {
-    result.push(tinycolor({ h: (hsl.h + i * step) % 360, s: hsl.s, l: hsl.l }));
+    result.push(
+      tinycolor({ h: (hsl.h + i * step) % 360, s: hsl.s, l: hsl.l, a: hsl.a })
+    );
   }
 
   return result;
@@ -736,8 +738,8 @@ function splitcomplement(color) {
   var h = hsl.h;
   return [
     tinycolor(color),
-    tinycolor({ h: (h + 72) % 360, s: hsl.s, l: hsl.l }),
-    tinycolor({ h: (h + 216) % 360, s: hsl.s, l: hsl.l }),
+    tinycolor({ h: (h + 72) % 360, s: hsl.s, l: hsl.l, a: hsl.a }),
+    tinycolor({ h: (h + 216) % 360, s: hsl.s, l: hsl.l, a: hsl.a }),
   ];
 }
 
@@ -766,7 +768,7 @@ function monochromatic(color, results) {
   var modification = 1 / results;
 
   while (results--) {
-    ret.push(tinycolor({ h: h, s: s, v: v }));
+    ret.push(tinycolor({ h: h, s: s, v: v, a: hsv.a }));
     v = (v + modification) % 1;
   }
 
