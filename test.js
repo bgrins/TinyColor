@@ -2172,3 +2172,13 @@ Deno.test({
     );
   },
 });
+
+Deno.test("rgba without an alpha channel defaults to opaque", function () {
+  for (const input of ["rgba(12 34 56)", "RGBA(12, 34, 56)"]) {
+    assert(tinycolor(input).isValid());
+    assertEquals(tinycolor(input).toRgb(), { r: 12, g: 34, b: 56, a: 1 });
+  }
+  assertEquals(tinycolor("rgba(12,34,56,0.25)").getAlpha(), 0.25);
+  assert(!tinycolor("rgba(12,34)").isValid());
+  assert(!tinycolor("rgba(12 34 56 invalid)").isValid());
+});

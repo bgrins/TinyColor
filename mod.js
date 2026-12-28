@@ -1165,6 +1165,7 @@ var matchers = (function () {
   return {
     CSS_UNIT: new RegExp(CSS_UNIT),
     rgb: new RegExp("rgb" + PERMISSIVE_MATCH3),
+    rgbaOpaque: new RegExp("^rgba" + PERMISSIVE_MATCH3 + "$"),
     rgba: new RegExp("rgba" + PERMISSIVE_MATCH4),
     hsl: new RegExp("hsl" + PERMISSIVE_MATCH3),
     hsla: new RegExp("hsla" + PERMISSIVE_MATCH4),
@@ -1202,7 +1203,10 @@ function stringInputToObject(color) {
   // Just return an object and let the conversion functions handle that.
   // This way the result will be the same whether the tinycolor is initialized with string or object.
   var match;
-  if ((match = matchers.rgb.exec(color))) {
+  if (
+    (match = matchers.rgb.exec(color)) ||
+    (match = matchers.rgbaOpaque.exec(color))
+  ) {
     return { r: match[1], g: match[2], b: match[3] };
   }
   if ((match = matchers.rgba.exec(color))) {
