@@ -104,6 +104,12 @@ Deno.test("Cloning color", function () {
     "original color was not changed by cloned color change"
   );
 });
+Deno.test("Cloning preserves alpha beyond display precision", function () {
+  const color = tinycolor("rgba(10, 20, 30, 0.004)");
+  const clone = color.clone();
+  assertEquals(clone.getAlpha(), color.getAlpha());
+  assertEquals(clone.toHex8(), color.toHex8());
+});
 Deno.test("Random color", function () {
   var randomColor = tinycolor.random();
   assertEquals(randomColor.getAlpha(), 1);

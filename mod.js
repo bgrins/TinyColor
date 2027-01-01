@@ -261,7 +261,7 @@ tinycolor.prototype = {
     return formattedString || this.toHexString();
   },
   clone: function () {
-    return tinycolor(this.toString());
+    return Object.assign(Object.create(tinycolor.prototype), this);
   },
 
   _applyModification: function (fn, args) {
